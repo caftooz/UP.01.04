@@ -297,7 +297,7 @@ namespace ShoeShop
             return text;
         }
 
-        private class SizeLine
+        public class SizeLine
         {
             public int Size { get; set; }
             public int Quantity { get; set; }
@@ -373,9 +373,16 @@ namespace ShoeShop
                     {
                         using (var tx = db.Database.BeginTransaction())
                         {
-                            p.Article = a; p.Name = n; p.CategoryId = c; p.ManufacturerId = m;
-                            p.SupplierId = s; p.UnitId = u; p.Price = amount; p.Discount = percent;
-                            p.SizeRange = r; p.Description = d;
+                            p.Article = a;
+                            p.Name = n;
+                            p.CategoryId = c;
+                            p.ManufacturerId = m;
+                            p.SupplierId = s;
+                            p.UnitId = u;
+                            p.Price = amount;
+                            p.Discount = percent;
+                            p.SizeRange = r;
+                            p.Description = d;
                             if (newPhoto != null) p.Photo = newPhoto;
                             if (!id.HasValue && db.Entry(p).State == EntityState.Detached) db.Products.Add(p);
                             db.SaveChanges();
@@ -391,6 +398,7 @@ namespace ShoeShop
                         if (newPhoto != null) DeletePhoto(newPhoto);
                         throw;
                     }
+                    // Do not remove an image that is still referenced by another product.
                     if (newPhoto != null && !db.Products.Any(x => x.Photo == oldPhoto)) Run(() => DeletePhoto(oldPhoto));
                     window.DialogResult = true;
                 })));
@@ -464,7 +472,7 @@ namespace ShoeShop
             Body.Content = panel;
         }
 
-        private class ItemLine
+        public class ItemLine
         {
             public string Article { get; set; }
             public int Quantity { get; set; }
@@ -507,8 +515,12 @@ namespace ShoeShop
                     if (lines.Count == 0 || lines.Any(x => string.IsNullOrWhiteSpace(x.Article) || !lookup.ContainsKey(x.Article.Trim()) || x.Quantity <= 0) || lines.GroupBy(x => x.Article.Trim(), StringComparer.OrdinalIgnoreCase).Any(g => g.Count() > 1)) throw new InvalidOperationException("Введите существующие уникальные артикулы и положительные количества.");
                     using (var tx = db.Database.BeginTransaction())
                     {
-                        o.PersonId = p; o.PickupPointId = a; o.StatusId = s;
-                        o.OrderDate = date.SelectedDate; o.DeliveryDate = delivery.SelectedDate.Value; o.PickupCode = k;
+                        o.PersonId = p;
+                            o.PickupPointId = a;
+                            o.StatusId = s;
+                        o.OrderDate = date.SelectedDate;
+                            o.DeliveryDate = delivery.SelectedDate.Value;
+                            o.PickupCode = k;
                         if (!id.HasValue && db.Entry(o).State == EntityState.Detached) db.Orders.Add(o);
                         db.SaveChanges();
                         db.OrderItems.RemoveRange(db.OrderItems.Where(x => x.OrderId == o.Id).ToList());
