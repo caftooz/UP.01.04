@@ -1,1 +1,19 @@
-<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net48</TargetFramework><UseWPF>true</UseWPF><LangVersion>7.3</LangVersion><RootNamespace>ShoeShop</RootNamespace><ApplicationIcon Condition="Exists('Images/Icon.ico')">Images/Icon.ico</ApplicationIcon></PropertyGroup><ItemGroup><PackageReference Include="EntityFramework" Version="6.4.4"/><Reference Include="System.Configuration"/><EmbeddedResource Include="Model.csdl" LogicalName="Model.csdl"/><EmbeddedResource Include="Model.ssdl" LogicalName="Model.ssdl"/><EmbeddedResource Include="Model.msl" LogicalName="Model.msl"/><Content Include="Images\**\*" CopyToOutputDirectory="PreserveNewest"/></ItemGroup></Project>
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+<PropertyGroup>
+<OutputType>WinExe</OutputType>
+<TargetFramework>net48</TargetFramework>
+<UseWPF>true</UseWPF>
+<LangVersion>7.3</LangVersion>
+<RootNamespace>ShoeShop</RootNamespace>
+<ApplicationIcon>Images\Icon.ico</ApplicationIcon>
+</PropertyGroup>
+<ItemGroup>
+<PackageReference Include="EntityFramework" Version="6.4.4"/>
+<Reference Include="System.Configuration"/>
+<EmbeddedResource Include="Model.csdl" LogicalName="Model.csdl"/>
+<EmbeddedResource Include="Model.ssdl" LogicalName="Model.ssdl"/>
+<EmbeddedResource Include="Model.msl" LogicalName="Model.msl"/>
+<None Remove="Images\**\*"/>
+<Content Include="Images\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
+</ItemGroup>
+</Project>
