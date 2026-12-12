@@ -17,14 +17,15 @@ namespace ShoeShop.Services
                 var statuses = db.Statuses.ToDictionary(x => x.Id, x => x.Name);
                 var names = db.Products.ToDictionary(x => x.Id, x => x.Article + " " + x.Name);
                 var items = db.OrderItems.ToList().ToLookup(x => x.OrderId);
-                return db.Orders.ToList().Select(o => new OrderRow
+                return db.Orders.OrderBy(o => o.Id).ToList().Select(o => new OrderRow
                 {
                     Id = o.Id,
                     Client = people[o.PersonId],
                     Address = addresses[o.PickupPointId],
                     Status = statuses[o.StatusId],
                     Code = o.PickupCode,
-                    Dates = (o.OrderDate?.ToString("dd.MM.yyyy") ?? "Не указана") + " — " + o.DeliveryDate.ToString("dd.MM.yyyy"),
+                    OrderDate = o.OrderDate?.ToString("dd.MM.yyyy") ?? "Не указана",
+                    DeliveryDate = o.DeliveryDate.ToString("dd.MM.yyyy"),
                     Items = string.Join("\n", items[o.Id].Select(x => names[x.ProductId] + " × " + x.Quantity))
                 }).ToList();
             }

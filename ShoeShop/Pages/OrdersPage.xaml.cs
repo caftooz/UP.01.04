@@ -19,7 +19,10 @@ namespace ShoeShop.Pages
                 Dialogs.Run(Refresh);
         }
 
-        private void Refresh() => OrdersList.ItemsSource = OrderService.LoadOrders();
+        private void Refresh()
+        {
+            OrdersList.ItemsSource = OrderService.LoadOrders();
+        }
 
         private void Back_Click(object sender, RoutedEventArgs e) => NavigationService?.Navigate(new ProductsPage());
 

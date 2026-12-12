@@ -21,7 +21,10 @@ namespace ShoeShop.Windows
             orderId = id;
             MaxHeight = SystemParameters.WorkArea.Height;
             Title = id.HasValue ? "Редактирование заказа" : "Добавление заказа";
-            IdPanel.Visibility = DeleteButton.Visibility = id.HasValue ? Visibility.Visible : Visibility.Collapsed;
+            DeleteButton.Visibility = id.HasValue ? Visibility.Visible : Visibility.Collapsed;
+            IdLabel.Visibility = id.HasValue ? Visibility.Visible : Visibility.Collapsed;
+            IdTextBox.Visibility = id.HasValue ? Visibility.Visible : Visibility.Collapsed;
+            IdRow.Height = id.HasValue ? GridLength.Auto : new GridLength(0);
             using (var db = new ShoeShopEntities())
             {
                 var order = id.HasValue ? db.Orders.Find(id.Value) : new Order { OrderDate = DateTime.Today, DeliveryDate = DateTime.Today };
@@ -38,7 +41,7 @@ namespace ShoeShop.Windows
                 DeliveryDatePicker.SelectedDate = order.DeliveryDate;
                 CodeTextBox.Text = order.PickupCode.ToString();
                 var articles = db.Products.ToDictionary(x => x.Id, x => x.Article);
-                ArticlesTextBlock.Text = "Доступные артикулы: " + string.Join(", ", articles.Values);
+                ArticleColumn.ItemsSource = articles.Values.OrderBy(x => x).ToList();
                 lines = new ObservableCollection<ItemLine>(id.HasValue
                     ? db.OrderItems.Where(x => x.OrderId == order.Id).ToList().Select(x => new ItemLine { Article = articles[x.ProductId], Quantity = x.Quantity })
                     : Enumerable.Empty<ItemLine>());
@@ -58,8 +61,10 @@ namespace ShoeShop.Windows
             var status = FormFields.Selected(StatusComboBox);
             var date = OrderDatePicker.SelectedDate;
             var delivery = DeliveryDatePicker.SelectedDate;
-            if (!date.HasValue || !delivery.HasValue || delivery.Value < date.Value)
-                throw new InvalidOperationException("Укажите корректные даты.");
+            if (!date.HasValue || !delivery.HasValue)
+                throw new InvalidOperationException("Укажите дату заказа и дату выдачи.");
+            if (delivery.Value < date.Value)
+                throw new InvalidOperationException("Дата выдачи не может быть раньше даты заказа.");
             if (!int.TryParse(CodeTextBox.Text, out int code) || code <= 0)
                 throw new InvalidOperationException("Код должен быть положительным числом.");
             using (var db = new ShoeShopEntities())
