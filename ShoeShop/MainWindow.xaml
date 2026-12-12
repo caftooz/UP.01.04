@@ -1,6 +1,6 @@
 <Window x:Class="ShoeShop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ООО «Обувь»" Width="1100" Height="740" MinWidth="780" MinHeight="540"
-        WindowStartupLocation="CenterScreen" FontFamily="Times New Roman" FontSize="17" Background="White">
+        WindowStartupLocation="CenterScreen" FontFamily="{StaticResource ApplicationFontFamily}" FontSize="17" Background="White">
     <DockPanel>
         <Border DockPanel.Dock="Top" Background="{StaticResource SecondaryColor}" Padding="16,8">
             <Grid>

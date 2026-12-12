@@ -1,4 +1,4 @@
-<Page x:Class="ShoeShop.Pages.OrdersPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Заказы">
+<Page x:Class="ShoeShop.Pages.OrdersPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Заказы" FontFamily="{StaticResource ApplicationFontFamily}">
     <DockPanel>
         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
             <Button Content="Назад" Click="Back_Click"/>
@@ -7,7 +7,7 @@
         <ListBox x:Name="OrdersList" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  SelectionChanged="OrderSelected">
             <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem">
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     <Setter Property="Padding" Value="0"/>
                 </Style>
