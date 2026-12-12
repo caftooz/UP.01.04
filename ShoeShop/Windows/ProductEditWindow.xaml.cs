@@ -1,12 +1,11 @@
-using System;
-using System.Collections.ObjectModel;
-using System.Data.Entity;
-using System.Linq;
-using System.Windows;
 using Microsoft.Win32;
 using ShoeShop.Helpers;
 using ShoeShop.Models;
 using ShoeShop.Services;
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Windows;
 
 namespace ShoeShop.Windows
 {
@@ -130,7 +129,6 @@ namespace ShoeShop.Windows
                         Dialogs.Run(() => ImageFiles.DeletePhoto(newPhoto));
                     throw;
                 }
-                // Не удаляем фотографию, если она используется другим товаром.
                 if (newPhoto != null && !string.IsNullOrWhiteSpace(oldPhoto))
                     Dialogs.Run(() =>
                     {
