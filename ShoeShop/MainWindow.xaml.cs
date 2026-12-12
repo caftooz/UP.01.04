@@ -27,7 +27,6 @@ namespace ShoeShop
         private void OnSessionChanged()
         {
             NavigationPanel.Visibility = SessionService.IsLoggedIn ? Visibility.Visible : Visibility.Collapsed;
-            OrdersButton.Visibility = SessionService.CanViewOrders ? Visibility.Visible : Visibility.Collapsed;
             UserName.Text = SessionService.FullName ?? string.Empty;
             if (SessionService.IsLoggedIn)
                 OpenProducts();
@@ -41,12 +40,6 @@ namespace ShoeShop
         {
             if (SessionService.IsLoggedIn)
                 OpenProducts();
-        }
-
-        private void Orders_Click(object sender, RoutedEventArgs e)
-        {
-            if (SessionService.CanViewOrders)
-                MainFrame.Navigate(new OrdersPage());
         }
 
         private void Logout_Click(object sender, RoutedEventArgs e) => SessionService.Logout();
