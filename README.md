@@ -1,4 +1,4 @@
-# УП.01.04 — ООО «Обувь»
+# УП.01.01 — ООО «Обувь»
 
 Учебное приложение по заданиям модулей 1–3. SQL Server / SSMS, WPF (.NET Framework 4.8), ADO.NET Entity Data Model (EF6, EDMX, Database First).
 
