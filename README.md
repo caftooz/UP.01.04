@@ -6,17 +6,24 @@
 
 - `DB/01_Create.sql` — создание базы ShoeShop (13 таблиц, PK, FK, ограничения).
 - `DB/prepare_import.py` — подготовка скрипта импорта и изображений из исходного ZIP.
-- `ShoeShop/` — WPF-приложение, EDMX, метаданные модели и классы сущностей.
-- `docs/` — исходники ER-диаграммы, блок-схемы и сценарии проверки.
+- `ShoeShop/Pages/` — страницы авторизации, каталога и заказов (XAML + code-behind).
+- `ShoeShop/Windows/` — модальные окна добавления и редактирования.
+- `ShoeShop/Services/` — сессия пользователя и чтение данных.
+- `ShoeShop/Helpers/` — изображения, валидация полей и сообщения.
+- `ShoeShop/Models/` — модели отображения и строки редактируемых таблиц.
+- `ShoeShop/Data/` — контекст EF6 и отдельные сущности EDM.
+- `ShoeShop/Resources/` — общие стили WPF.
+- `ShoeShop/Model.edmx` и метаданные — модель Database First.
+- `docs/` — ER-диаграмма SSMS, редактируемая блок-схема draw.io и сценарии проверки.
 - `ShoeShop.sln` — решение Visual Studio.
 
 ## Запуск
 
-1. Установить SQL Server Express, SSMS, Visual Studio с компонентом «Разработка классических приложений .NET», targeting pack .NET Framework 4.8.
+1. Установить SQL Server Express LocalDB, SSMS, Visual Studio с компонентом «Разработка классических приложений .NET», targeting pack .NET Framework 4.8.
 2. Клонировать репозиторий. Распаковать предоставленный отдельно комплект ресурсов в корень репозитория (с сохранением структуры). В комплекте содержатся DB/02_Import.local.sql, ShoeShop/Images и документы PDF/DOCX.
 3. Если готового комплекта нет, подготовить импорт из исходного ZIP: `py -m pip install openpyxl pillow`, затем `py DB/prepare_import.py "путь к исходному ZIP"`.
-4. Подключиться к SQL Server через SSMS. На новой базе последовательно выполнить DB/01_Create.sql и DB/02_Import.local.sql. Повторно на заполненной базе эти скрипты не запускать.
-5. При необходимости изменить Data Source в ShoeShop/App.config (по умолчанию .\SQLEXPRESS; аутентификация Windows).
+4. Подключиться в SSMS к `(localdb)\MSSQLLocalDB` с проверкой подлинности Windows. На новой базе последовательно выполнить DB/01_Create.sql и DB/02_Import.local.sql. Повторно на заполненной базе эти скрипты не запускать.
+5. При необходимости изменить Data Source в ShoeShop/App.config (по умолчанию (localdb)\MSSQLLocalDB; аутентификация Windows).
 6. Открыть ShoeShop.sln, восстановить пакет EntityFramework 6.4.4 и запустить проект. Логины и пароли брать из исходного user_import.xlsx или локального скрипта импорта.
 
 ## Функциональность
@@ -40,4 +47,4 @@
 
 ## Проверка
 
-Проект и SQL подготовлены, но сборка WPF, запуск SQL Server и ручные проверки в Windows не выполнялись. В docs/Tests.md приведены ожидаемые результаты; реальные скриншоты необходимо получить после запуска. Для PDF из исходников Graphviz: `dot -Tpdf docs/ER.dot -o docs/ER.pdf` и `dot -Tpdf docs/Algorithm.dot -o docs/Algorithm.pdf`.
+Проект и SQL подготовлены, но сборка WPF, запуск SQL Server и ручные проверки в Windows не выполнялись. В docs/Tests.md приведены ожидаемые результаты; реальные скриншоты необходимо получить после запуска. Блок-схема открывается в draw.io.
