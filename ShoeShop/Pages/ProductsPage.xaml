@@ -1,4 +1,4 @@
-<Page x:Class="ShoeShop.Pages.ProductsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Каталог товаров" Foreground="{StaticResource PrimaryForeground}" Background="{StaticResource PrimaryBackground}">
+<Page x:Class="ShoeShop.Pages.ProductsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Каталог товаров" Foreground="{StaticResource PrimaryForeground}" Background="{StaticResource PrimaryBackground}" FontFamily="{StaticResource ApplicationFontFamily}">
     <DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <ItemsControl x:Name="ProductList">
