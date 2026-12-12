@@ -40,9 +40,13 @@ def literal(value):
         return str(value)
     return "N'" + str(value).replace("'", "''") + "'"
 
-script = ["USE ShoeShop;", "GO", "SET XACT_ABORT ON;", "BEGIN TRANSACTION;"]
+# Record actual table counts while generating inserts for the source data.
+counts = {}
+script = []
 
 def insert(table, columns, data):
+    data = list(data)
+    counts[table] = len(data)
     script.append("SET IDENTITY_INSERT dbo." + table + " ON;")
     script.append("INSERT INTO dbo." + table + " (" + ", ".join("[" + c + "]" for c in columns) + ") VALUES\n" + ",\n".join("(" + ", ".join(map(literal, r)) + ")" for r in data) + ";")
     script.append("SET IDENTITY_INSERT dbo." + table + " OFF;")
@@ -78,6 +82,34 @@ for r in orders:
     for article, quantity in zip(parts[::2], parts[1::2]):
         items.append((len(items) + 1, r[0], articles[article], int(quantity)))
 insert("OrderItems", ["Id", "OrderId", "ProductId", "Quantity"], items)
-script += ["COMMIT;", "GO", "SELECT COUNT(*) AS Products FROM Products;", "SELECT COUNT(*) AS Stocks FROM Stocks;", "SELECT COUNT(*) AS Orders FROM Orders;", "SELECT COUNT(*) AS OrderItems FROM OrderItems;", "SELECT COUNT(*) AS Users FROM Users;"]
-(root / "DB" / "02_Import.local.sql").write_text("\n".join(script) + "\n", encoding="utf-8-sig")
+empty_check = "\n        OR ".join(
+    f"EXISTS (SELECT 1 FROM dbo.[{table}] WITH (UPDLOCK, HOLDLOCK))" for table in counts
+)
+count_check = "\n        OR ".join(
+    f"(SELECT COUNT(*) FROM dbo.[{table}]) <> {count}" for table, count in counts.items()
+)
+summary = "\nUNION ALL\n".join(
+    f"SELECT N'{table}' AS [TableName], COUNT(*) AS [ActualRows], {count} AS [ExpectedRows] FROM dbo.[{table}]"
+    for table, count in counts.items()
+) + ";"
+header = [
+    "-- Полный импорт исходных данных в существующую пустую БД ShoeShop.",
+    "-- Не публиковать: содержит исходные учебные логины и пароли.",
+    "USE [ShoeShop];", "GO", "SET NOCOUNT ON;", "SET XACT_ABORT ON;",
+    "BEGIN TRY", "    BEGIN TRANSACTION;",
+    "    IF " + empty_check,
+    "        THROW 50001, N'Импорт отменён: таблицы не пустые. Существующие данные не изменены.', 1;",
+]
+footer = [
+    "    IF " + count_check,
+    "        THROW 50002, N'Импорт отменён: количество строк не соответствует исходным данным.', 1;",
+    "    COMMIT TRANSACTION;",
+    "    PRINT N'Импорт выполнен успешно.';",
+    "END TRY", "BEGIN CATCH",
+    "    IF XACT_STATE() <> 0 ROLLBACK TRANSACTION;",
+    "    THROW;", "END CATCH;", "GO", summary,
+]
+(root / "DB" / "02_Import.local.sql").write_text(
+    "\n".join(header + script + footer) + "\n", encoding="utf-8-sig"
+)
 print("Products:", len(first), "Stocks:", len(stock), "Users:", len(users), "Orders:", len(orders), "OrderItems:", len(items), "PickupPoints:", len(points))
