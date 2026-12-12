@@ -1,11 +1,11 @@
-<Page x:Class="ShoeShop.Pages.ProductsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Каталог товаров">
+<Page x:Class="ShoeShop.Pages.ProductsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Каталог товаров" Foreground="{StaticResource PrimaryForeground}" Background="{StaticResource PrimaryBackground}">
     <DockPanel>
         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <ItemsControl x:Name="ProductList">
             
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Border Background="{Binding Background}" BorderBrush="Black" BorderThickness="1" Padding="10" Margin="0,0,0,8">
+                    <Border Style="{StaticResource ProductCardStyle}" BorderThickness="1" Padding="10" Margin="0,0,0,8">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="170"/>
@@ -18,30 +18,8 @@
                                 <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="4"/>
                                 <WrapPanel Margin="4">
                                     <TextBlock Text="Цена: " />
-                                    <TextBlock Text="{Binding Price}" Margin="0,0,8,0">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding HasDiscount}" Value="True">
-                                                        <Setter Property="Foreground" Value="Red"/>
-                                                        <Setter Property="TextDecorations" Value="Strikethrough"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding DiscountedPrice}">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding HasDiscount}" Value="True">
-                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
+                                    <TextBlock Text="{Binding Price}" Margin="0,0,8,0" Style="{StaticResource ProductPriceStyle}"/>
+                                    <TextBlock Text="{Binding DiscountedPrice}" Style="{StaticResource DiscountedPriceStyle}"/>
                                 </WrapPanel>
                                 <TextBlock Text="{Binding StockText}" TextWrapping="Wrap" Margin="4"/>
                             </StackPanel>

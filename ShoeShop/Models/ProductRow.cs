@@ -1,4 +1,3 @@
-using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace ShoeShop.Models
@@ -21,8 +20,7 @@ namespace ShoeShop.Models
         public string DiscountedPrice => (Product.Price * (100 - Product.Discount) / 100m).ToString("N2") + " ₽";
         public string DiscountText => "Скидка\n" + Product.Discount + "%";
         public bool HasDiscount => Product.Discount > 0;
-        public Brush Background => Quantity == 0 ? Brushes.LightBlue :
-            Product.Discount > 15 ? Brushes.SeaGreen : Brushes.White;
+        public bool HasLargeDiscount => Product.Discount > 15;
         public BitmapImage Photo { get; set; }
     }
 }
