@@ -13,8 +13,6 @@
                 <TextBlock x:Name="PageTitle" Grid.Column="1" Margin="15,0" FontSize="26"
                            FontWeight="Bold" VerticalAlignment="Center"/>
                 <StackPanel x:Name="NavigationPanel" Grid.Column="2" Orientation="Horizontal" Visibility="Collapsed">
-                    <Button Content="Товары" Click="Products_Click"/>
-                    <Button x:Name="OrdersButton" Content="Заказы" Click="Orders_Click"/>
                     <TextBlock x:Name="UserName" VerticalAlignment="Center" Margin="8"/>
                     <Button Content="Выйти" Click="Logout_Click"/>
                 </StackPanel>

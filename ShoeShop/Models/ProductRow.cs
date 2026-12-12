@@ -1,7 +1,5 @@
-using System;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using ShoeShop.Helpers;
 
 namespace ShoeShop.Models
 {
@@ -26,7 +24,5 @@ namespace ShoeShop.Models
         public Brush Background => Quantity == 0 ? Brushes.LightBlue :
             Product.Discount > 15 ? Brushes.SeaGreen : Brushes.White;
         public BitmapImage Photo { get; set; }
-        public string SearchText => string.Join(" ", Product.Article, Product.Name, Product.Description,
-            Category, Manufacturer, Supplier, Unit, Product.SizeRange, Sizes);
     }
 }

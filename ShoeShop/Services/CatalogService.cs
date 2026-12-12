@@ -31,15 +31,5 @@ namespace ShoeShop.Services
             }
         }
 
-        public static List<KeyValuePair<int, string>> LoadSuppliers()
-        {
-            using (var db = new ShoeShopEntities())
-            {
-                var result = new List<KeyValuePair<int, string>> { new KeyValuePair<int, string>(0, "Все поставщики") };
-                result.AddRange(db.Suppliers.OrderBy(x => x.Name).ToList()
-                    .Select(x => new KeyValuePair<int, string>(x.Id, x.Name)));
-                return result;
-            }
-        }
     }
 }

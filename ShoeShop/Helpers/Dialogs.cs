@@ -22,10 +22,5 @@ namespace ShoeShop.Helpers
         public static void Warn(string message) =>
             MessageBox.Show(message, "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
 
-        public static bool Confirm(string message) =>
-            MessageBox.Show(message, "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
-
-        public static void Info(string message) =>
-            MessageBox.Show(message, "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

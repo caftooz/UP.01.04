@@ -10,12 +10,6 @@ namespace ShoeShop.Services
         public static string FullName { get; private set; }
         public static string Role { get; private set; }
         public static bool IsLoggedIn { get; private set; }
-        public static bool IsAdmin => Role == "Администратор";
-        public static bool IsManager => Role == "Менеджер";
-        public static bool CanFilterProducts => IsAdmin || IsManager;
-        public static bool CanViewOrders => IsAdmin || IsManager;
-        public static bool CanManageProducts => IsAdmin;
-        public static bool CanManageOrders => IsAdmin;
         public static event Action SessionChanged;
 
         public static bool Login(string login, string password)
